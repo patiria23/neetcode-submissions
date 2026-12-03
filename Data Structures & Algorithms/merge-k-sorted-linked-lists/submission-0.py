@@ -1,0 +1,29 @@
+# Definition for singly-linked list.
+# class ListNode:
+#     def __init__(self, val=0, next=None):
+#         self.val = val
+#         self.next = next
+
+class Solution:    
+    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
+
+        values = []
+    
+        for head in lists:
+            current = head
+            while current:
+                values.append(current.val)
+                current = current.next
+        
+        # Sort all values
+        values.sort()
+        
+        # Build one merged linked list
+        dummy = ListNode()
+        current = dummy
+        for val in values:
+            current.next = ListNode(val)
+            current = current.next
+        
+        return dummy.next
+        
